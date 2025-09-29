@@ -1,0 +1,118 @@
+:root{
+  --blue:#1f4aa8;
+  --blue-light:#e8f0ff;
+  --blue-mid:#3b6bd1;
+  --bg:#f7fbff;
+  --text:#1f2937;
+  --muted:#6b7280;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+}
+.header{
+  padding:24px 16px;
+  text-align:center;
+  background:white;
+  border-bottom:1px solid #e5e7eb;
+}
+.header h1{
+  margin:0;
+  color:var(--blue);
+  font-weight:800;
+  letter-spacing:.3px;
+}
+.header p{
+  margin:.5rem 0 0 0;
+  color:var(--muted);
+}
+.container{
+  max-width:920px;
+  margin:24px auto;
+  padding:0 16px;
+}
+.card{
+  background:white;
+  border:1px solid #e5e7eb;
+  border-radius:16px;
+  box-shadow:0 6px 20px rgba(31,74,168,.05);
+  overflow:hidden;
+}
+.chat{
+  height:60vh;
+  padding:16px;
+  overflow:auto;
+  scroll-behavior:smooth;
+}
+.msg{
+  max-width:72ch;
+  padding:12px 14px;
+  margin:10px 0;
+  border-radius:14px;
+  line-height:1.45;
+  word-wrap:break-word;
+  white-space:pre-wrap;
+}
+.msg.marvel{
+  background:white;
+  border:1px solid var(--blue-mid);
+  border-left:6px solid var(--blue);
+  align-self:flex-start;
+}
+.msg.user{
+  background:var(--blue-light);
+  border:1px solid #d1ddff;
+  margin-left:auto;
+}
+.meta{
+  font-size:.85rem;
+  color:var(--muted);
+  margin-top:2px;
+}
+.inputbar{
+  display:flex;
+  gap:10px;
+  padding:12px;
+  border-top:1px solid #e5e7eb;
+}
+.inputbar textarea{
+  flex:1;
+  min-height:60px;
+  max-height:140px;
+  resize:vertical;
+  padding:12px;
+  border-radius:12px;
+  border:1px solid #d1d5db;
+}
+.inputbar button{
+  background:var(--blue);
+  color:white;
+  border:none;
+  padding:0 18px;
+  border-radius:12px;
+  font-weight:600;
+  cursor:pointer;
+}
+.row{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  justify-content:space-between;
+  padding:12px 12px 0 12px;
+}
+.select{
+  display:flex; gap:8px; align-items:center;
+  color:var(--muted);
+  font-size:.95rem;
+}
+.select select{ padding:6px 8px; border-radius:10px; border:1px solid #d1d5db;}
+.footer{
+  text-align:center;
+  color:var(--muted);
+  font-size:.9rem;
+  padding:18px 12px 36px 12px;
+}
+small.code{font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;}

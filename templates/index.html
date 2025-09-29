@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <div class="row">
+    <div class="select">
+      <label for="level">Nivel:</label>
+      <select id="level">
+        <option value="A1">A1</option>
+        <option value="A2" selected>A2</option>
+        <option value="B1">B1</option>
+        <option value="B2">B2</option>
+      </select>
+    </div>
+    <div class="meta">Lenguas de entrada: inglés o español • Responde siempre en español</div>
+  </div>
+  <div id="chat" class="chat"></div>
+  <div class="inputbar">
+    <textarea id="message" placeholder="Escribe tu reflexión o pregunta aquí (en inglés o español)..."></textarea>
+    <button id="send">Enviar</button>
+  </div>
+</div>
+
+<script>
+const chat = document.getElementById('chat');
+const input = document.getElementById('message');
+const sendBtn = document.getElementById('send');
+const levelSel = document.getElementById('level');
+
+function addMsg(role, content){
+  const div = document.createElement('div');
+  div.className = 'msg ' + (role === 'user' ? 'user' : 'marvel');
+  div.textContent = content;
+  chat.appendChild(div);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function greet(){
+  addMsg('assistant', '¡Hola! Soy Marvel. Estoy aquí para ayudarte a reflexionar y mejorar tu español, pero recuerda: no escribo por ti ni corrijo directamente. ¿Quieres empezar?');
+}
+greet();
+
+async function sendMessage(){
+  const text = input.value.trim();
+  if(!text) return;
+  addMsg('user', text);
+  input.value='';
+  try{
+    const res = await fetch('/chat', {
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ message: text, level: levelSel.value })
+    });
+    const data = await res.json();
+    addMsg('assistant', data.reply || '(sin respuesta)');
+  }catch(e){
+    addMsg('assistant', 'Uy, hubo un problema de conexión. Intenta otra vez.');
+  }
+}
+
+sendBtn.addEventListener('click', sendMessage);
+input.addEventListener('keydown', (e)=>{
+  if(e.key === 'Enter' && !e.shiftKey){
+    e.preventDefault();
+    sendMessage();
+  }
+});
+</script>
+{% endblock %}
